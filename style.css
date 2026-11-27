@@ -62,3 +62,120 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-top:5px solid va
 @media(max-width:940px){.fleet-planner{grid-template-columns:minmax(150px,.7fr) minmax(280px,1fr)}.periods{grid-column:1}.planner-status{grid-column:2}}
 @media(max-width:650px){.fleet-planner{grid-template-columns:minmax(0,1fr);gap:13px}.planner-status,.periods{grid-column:1}.planner-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.planner-caption a{font-size:12px}.fleet-planner .dates{gap:8px}.trip-grid{grid-template-columns:minmax(0,1fr)}.fleet-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fleet-table,.fleet-table tbody{display:block}.fleet-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);padding:12px 0;gap:8px}.fleet-table th,.fleet-table td{border:0;padding:0}.fleet-table tbody th{grid-column:1/-1;font-size:18px}.fleet-table td::before{content:attr(data-label);display:block;font-size:12px;color:#b8c3b2;font-weight:500}#rental .total output{font-size:26px}#modal-photo{max-height:160px}.tier-buttons button{font-size:13px}.tier-buttons strong{font-size:15px}}
 
+.mobile-nav {display:none}
+.nav nav a[aria-current=page] {color:var(--lime)}
+.breadcrumbs {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px;color:#b8c2b6;font-size:13px}
+.breadcrumbs [aria-current] {color:#f1f3eb}
+.breadcrumbs a:hover,.text-link:hover,.ink-link:hover {text-decoration:underline;text-underline-offset:4px}
+.spread-section,.travel-section,.sub-section,.split-content,.guide-body,.field-feature {padding-block:clamp(58px,6.4vw,106px)}
+.sub-section {padding-top:clamp(31px,4vw,69px)}
+.section-title,.page-title {display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin:17px 0 30px}
+.page-title h1 {margin:0;line-height:1.02;font-size:clamp(60px,7.3vw,128px)}
+.page-title p,.product-head>div>p,.guide-cover p,.guide-body p,.split-content p,.field-feature p,.action-band p,.terms-content p,.terms-table p {line-height:1.62;font-size:clamp(16px,1.15vw,20px);color:#c6cfc1}
+.page-title p {max-width:44ch;margin:0 0 3px}
+.outline-link {display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:10px 18px;border:1px solid #75816c;font-size:14px;font-weight:750}
+.outline-link:hover {border-color:var(--lime);color:var(--lime)}
+.text-link,.ink-link,.plan-links button {color:var(--lime);font-size:14px;font-weight:700}
+.car-link {display:block}
+.car-teaser {font-size:15px;line-height:1.6;color:#c4cec0;margin:12px 0}
+.car {display:flex;flex-direction:column}
+.car-in {display:flex;flex-direction:column;flex:1}
+.listing-foot {margin-top:auto;border-top:1px solid var(--rule);padding-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.listing-foot span {font-size:14px;font-weight:650}
+.car-foot,.card-foot {margin-top:auto}
+.car-terms {margin:5px 0 16px}
+.fleet-section .fleet,.sub-section .fleet {margin-top:16px}
+.guide-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,30px)}
+.guide-card {display:flex;flex-direction:column;border:1px solid var(--rule);color:var(--paper);background:#1d211d;overflow:hidden}
+.guide-card>img {width:100%;aspect-ratio:2.15;object-fit:cover;display:block}
+.guide-card>div {padding:clamp(19px,2vw,32px);flex:1;display:flex;flex-direction:column}
+.guide-card span,.stages>article>span,.interior-spread figcaption,.route-detail-photo figcaption {color:#bdc8b8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.10em}
+.guide-card h3,.spec-panel h3,.trip-suggestion h3,.stages h3,.terms-table h2 {font-family:Oswald,Arial,sans-serif;font-weight:550;letter-spacing:-.035em}
+.guide-card h3 {font-size:clamp(34px,3.4vw,60px);line-height:1.15;margin:6px 0 0}
+.guide-card p {max-width:53ch;margin:11px 0 20px;color:#c6cec2;line-height:1.6}
+.guide-card b {display:inline-block;color:var(--lime);font-size:14px;margin-top:auto}
+.guide-card:hover h3,.car h3 a:hover {color:var(--lime)}
+.travel-section {background:#20251f}
+.action-band {background:var(--lime);color:var(--ink);padding-block:clamp(50px,5vw,85px)}
+.action-band .eyebrow i {background:repeating-linear-gradient(110deg,var(--ink) 0 3px,transparent 3px 6px)}
+.action-band .wrap>div:last-child {display:flex;justify-content:space-between;align-items:end;gap:24px}
+.action-band h2 {margin:14px 0 8px}
+.action-band p {max-width:53ch;color:#222b19;margin:12px 0 0}
+.action-band .cta {background:var(--ink);color:white;white-space:nowrap}
+.product-head {display:grid;grid-template-columns:minmax(220px,.74fr) minmax(0,1.26fr);align-items:stretch;gap:clamp(22px,3.8vw,64px);margin-top:clamp(30px,3vw,48px)}
+.product-head>div {align-self:center;padding-block:24px}
+.product-head h1 {font-size:clamp(64px,6.4vw,108px);letter-spacing:-.055em;text-transform:uppercase;line-height:1.06;margin:16px 0}
+.product-head p {max-width:36ch;margin:13px 0 25px}
+.product-head>img {display:block;width:100%;height:100%;max-height:540px;min-height:345px;object-fit:cover}
+.spec-strip dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(25px,3vw,48px) 0;border-block:1px solid var(--rule)}
+.spec-strip dl>div {padding:clamp(14px,1.9vw,25px) 12px clamp(14px,1.9vw,25px) 0}
+.spec-strip dt {font-size:13px;color:#bac6b5}.spec-strip dd {font-size:clamp(18px,2vw,33px);font-weight:700;letter-spacing:-.04em;margin:4px 0 0}
+.interior-spread {margin-block:0}
+.interior-spread img {display:block;width:100%;height:clamp(220px,36vw,550px);object-fit:cover;object-position:center 58%}
+.interior-spread figcaption,.route-detail-photo figcaption {margin-top:9px;text-transform:none;letter-spacing:.02em;font-weight:550}
+.split-content,.guide-body,.terms-content {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,7vw,120px);align-items:start}
+.split-content h2,.guide-body h2 {margin:14px 0;font-size:clamp(42px,4.55vw,78px);line-height:1.05}
+.split-content h3,.guide-body>div>h3 {font-size:23px;letter-spacing:-.04em;margin:24px 0 6px}
+.split-content p {margin:12px 0}
+.spec-panel,.trip-suggestion {background:#222720;border:1px solid #394235}
+.spec-panel {padding:clamp(20px,2.4vw,38px)}
+.spec-panel h3 {margin:0 0 14px;font-size:clamp(30px,2.6vw,44px)}
+.spec-panel dl>div {display:flex;justify-content:space-between;gap:15px;border-top:1px solid #485243;padding:10px 0;font-size:15px}
+.spec-panel dd {margin:0;font-weight:750;white-space:nowrap}
+.field-feature {background:#242a22}
+.field-feature .wrap {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.field-feature img {width:100%;aspect-ratio:1.65;object-fit:cover;display:block}
+.field-feature h2 {margin:18px 0 0}
+.guide-cover {position:relative;isolation:isolate;margin-top:20px;background:#262d27 var(--bg) center 53%/cover no-repeat}
+.guide-cover::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e1310c9,transparent 78%),linear-gradient(0deg,#101412c4,transparent 65%)}
+.guide-cover .wrap {min-height:clamp(370px,45vw,660px);display:flex;flex-direction:column;justify-content:end;padding-block:clamp(36px,5vw,82px)}
+.guide-cover h1 {font-size:clamp(65px,9.3vw,155px);margin:15px 0 2px}
+.guide-cover p {margin:0;color:#f1f3ef}
+.guide-body {grid-template-columns:minmax(0,1.4fr) minmax(0,.74fr)}
+.guide-body .intro {font-size:clamp(18px,1.45vw,23px)}
+.stages {border-top:1px solid var(--rule);margin-top:26px}
+.stages article {padding:18px 0;border-bottom:1px solid var(--rule)}
+.stages h3 {font-size:clamp(23px,2vw,36px);margin:5px 0 9px}
+.stages p {margin:0}
+.trip-suggestion img {width:100%;aspect-ratio:1.56;object-fit:cover;display:block}
+.trip-suggestion>div {padding:clamp(18px,2.15vw,32px)}
+.trip-suggestion h3 {margin:10px 0;font-size:clamp(28px,2.8vw,48px);line-height:1.15}
+.trip-suggestion .text-link {display:block;width:fit-content;margin-top:12px}
+.route-detail-photo {margin:26px 0}
+.route-detail-photo img {width:100%;aspect-ratio:1.85;object-fit:cover;display:block}
+.terms-table {background:#1d221d;border:1px solid var(--rule);padding:clamp(16px,2.45vw,40px);margin:35px 0}
+.terms-table h2 {font-size:clamp(30px,3vw,48px)}.terms-table p {max-width:61ch;margin:14px 0 23px}
+.terms-content {padding-top:clamp(28px,4vw,66px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.terms-content h2 {font-size:clamp(42px,4.8vw,76px)}
+.credits-link {font-size:13px;color:#b9c3b5}
+.plan-page {max-width:1240px}
+.plan-page .page-title h1 {margin-top:14px}
+.plan-sheet {color-scheme:light;background:var(--paper);color:var(--ink);border-top:6px solid var(--lime);padding:clamp(18px,3.1vw,54px)}
+.plan-sheet>h2 {font-size:clamp(41px,4.3vw,72px);margin-bottom:24px;text-transform:uppercase}
+.plan-sheet #modal-photo {aspect-ratio:1.65}
+.plan-sheet .ink-link,.share-strip button {color:#36472f;text-decoration:underline;text-underline-offset:4px}
+.plan-sheet .ink-link {margin-bottom:18px;display:inline-block}
+.plan-sheet .cta {width:100%;background:#293027;color:white}
+.share-strip,.plan-links {display:flex;align-items:center;flex-wrap:wrap;gap:13px}
+.share-strip {margin-top:20px;border-top:1px solid #c1c8bc;padding-top:14px}
+.share-strip button,.plan-links button {background:none;border:0;padding:5px 0;cursor:pointer;font-size:14px;font-weight:700}
+.share-strip span {font-size:14px}
+.share-strip input {width:100%;padding:9px;color:var(--ink);background:#fff;border:1px solid #8c9685}
+.plan-links {margin-top:21px;gap:24px}
+.plan-page button:disabled {opacity:.5;cursor:default}
+@media(max-width:900px){.product-head h1{font-size:clamp(49px,7vw,66px)}.product-head>img{min-height:300px}.page-title p{max-width:34ch}.spec-panel dl>div{flex-wrap:wrap}.guide-body{gap:28px}.guide-cover h1{font-size:clamp(65px,10vw,100px)}}
+@media(max-width:650px){
+ .nav{gap:12px}.nav>.location{margin-left:auto;font-size:12px}.mobile-nav{display:block;position:relative}.mobile-nav summary{cursor:pointer;list-style:none;font-size:14px;padding:10px;border:1px solid #53614d}.mobile-nav summary::-webkit-details-marker{display:none}.mobile-nav nav{position:absolute;right:0;top:calc(100% + 6px);background:#171c16;border:1px solid #53614d;z-index:12;width:180px;padding:9px;display:flex;flex-direction:column;gap:0}.mobile-nav nav a{padding:10px}
+ .nav>nav{display:none}.breadcrumbs{font-size:12px;gap:7px;margin-top:18px}
+ .section-title,.page-title{display:block}.section-title .outline-link{margin-top:17px}.page-title h1{font-size:clamp(52px,12vw,78px)}.page-title p{max-width:unset;margin:16px 0 0}
+ .guide-pair,.product-head,.field-feature .wrap,.split-content,.terms-content,.guide-body{grid-template-columns:minmax(0,1fr)}
+ .guide-pair{gap:21px}.guide-card>img{aspect-ratio:1.8}.action-band .wrap>div:last-child{display:block}.action-band .cta{margin-top:20px}
+ .product-head{gap:15px;margin-top:20px}.product-head>div{padding:0}.product-head h1{font-size:clamp(57px,12.4vw,79px)}.product-head>img{height:auto;min-height:0;max-height:none;aspect-ratio:1.6}.product-head p{margin:10px 0 16px}
+ .spec-strip dl>div{padding:12px 5px 12px 0}.spec-strip dd{font-size:17px;line-height:1.24}.spec-strip dt{font-size:12px}.interior-spread img{height:auto;aspect-ratio:1.55}
+ .guide-cover .wrap{min-height:380px}.guide-cover h1{font-size:clamp(54px,12vw,81px)}.guide-cover .eyebrow{font-size:10px}
+ .trip-suggestion .cta{min-height:44px}
+ footer .wrap{row-gap:10px}footer .credits-link{order:2;margin-left:auto}footer .wrap>a:last-child{margin-left:0}
+ .plan-sheet .trip-grid{gap:22px}.plan-sheet #modal-photo{max-height:none}.plan-sheet .total{gap:7px}
+}
+
+

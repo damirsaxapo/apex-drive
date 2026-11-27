@@ -1,4 +1,4 @@
-All photographs are published under the Pexels License: https://www.pexels.com/license/
+The exterior vehicle photographs are published under the Pexels License: https://www.pexels.com/license/
 
 hero.webp — Abdulwahab Alawadhi. A black Chevrolet Corvette driving across a bridge at sunset.
 https://www.pexels.com/photo/black-car-driving-on-the-highway-6509107/
@@ -11,3 +11,34 @@ https://www.pexels.com/photo/parked-black-bmw-5180900/
 
 suv.webp — Luke Miller. A black Range Rover Sport on a winter mountain road.
 https://www.pexels.com/photo/black-range-rover-sport-on-road-in-winter-16510641/
+
+Route photography and interior views on Wikimedia Commons
+Photos resized and converted to WebP. These editions retain the following licenses.
+
+zvenigorod.webp — Kyrr. St. Savva Monastery in Zvenigorod.JPG
+https://commons.wikimedia.org/wiki/File:St._Savva_Monastery_in_Zvenigorod.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+suzdal.webp — Ludvig14. Suzdal Kremlin&Kamenka.JPG
+https://commons.wikimedia.org/wiki/File:Suzdal_Kremlin%26Kamenka.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+zvenigorod-river.webp — dj_f. Moscow River below Zvenigorod.jpg
+https://commons.wikimedia.org/wiki/File:Moscow_River_below_Zvenigorod.jpg
+https://creativecommons.org/licenses/by/3.0/
+
+suzdal-river.webp — Perituss. Kamenka Suzdal.jpg
+https://commons.wikimedia.org/wiki/File:Kamenka_Suzdal.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+sport-interior.webp — Y Sekiai. C7 Corvette Stingray interior.jpg
+https://commons.wikimedia.org/wiki/File:C7_Corvette_Stingray_interior.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+touring-interior.webp — TTTNIS. BMW M4 Coupe interior.jpg
+https://commons.wikimedia.org/wiki/File:BMW_M4_Coupe_interior.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+suv-interior.webp — Tokumeigakarinoaoshima. Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg
+https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
