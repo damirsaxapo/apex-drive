@@ -11,3 +11,54 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-top:5px solid va
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(min-width:651px){.hero-img{left:10%;width:100%;mask-image:linear-gradient(90deg,transparent,#000 22%)}}
 @media(max-width:650px){.hero{background:#161b1c}.hero-img{top:auto;height:64%;object-position:55% 60%;mask-image:linear-gradient(180deg,transparent,#000 26%)}.tint{background:linear-gradient(0deg,#101412da,transparent 19%),linear-gradient(180deg,#0e1212a6,transparent 62%)}}
+.fleet-planner {display:grid;grid-template-columns:minmax(150px,.8fr) minmax(290px,1.2fr) auto;align-items:center;gap:16px 24px;padding:22px clamp(14px,2vw,28px);border:1px solid var(--rule);margin-bottom:18px;background:#1a1e1b}
+.planner-caption strong,.tariff-info>strong {display:block;font-size:18px}
+.planner-caption a,.active-route button {font-size:14px;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.fleet-planner .dates input {color-scheme:dark;color:#f4f4ef;background:#171a18;border-color:#4b544b;min-height:42px}
+.periods,.tier-buttons {display:flex;gap:5px;flex-wrap:wrap}
+.periods button,.tier-buttons button {border:1px solid #51594e;background:transparent;color:inherit;font-size:14px;padding:9px 11px;min-height:40px}
+.periods button[aria-pressed=true] {border-color:var(--lime);color:var(--lime)}
+.planner-status {grid-column:1/-1;font-size:14px;color:#c6cebf;margin:0}
+.active-route {grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px}
+.active-route[hidden] {display:none}.active-route button {background:none;border:none;padding:3px}
+.card-terms {color:#c0c9b9;font-size:13px;line-height:1.6;margin-top:14px}
+.card-quote {display:flex;flex-direction:column;gap:3px}
+.price-label,.card-rate {color:#c1c9bb;font-size:13px}
+.card-quote .card-total {color:var(--lime);font-size:clamp(22px,2.25vw,38px);line-height:1.2}
+.compare-cars {margin-top:24px;border-block:1px solid var(--rule)}
+.compare-cars summary {display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;padding:17px 0;list-style:none;font-weight:650;font-size:clamp(18px,1.7vw,25px)}
+.compare-cars summary::-webkit-details-marker {display:none}
+.compare-cars summary::after {content:'+';color:var(--lime)}
+.compare-cars[open] summary::after {content:'−'}
+#compare-period {color:#c1c9bb;font-size:14px;margin:0 0 16px}
+.fleet-table {width:100%;border-collapse:collapse;margin-bottom:16px;text-align:left}
+.fleet-table th,.fleet-table td {padding:13px 10px;border-top:1px solid var(--rule);font-size:15px}
+.fleet-table thead {background:#242922}
+.fleet-table td:first-of-type {color:var(--lime);font-weight:750}
+.map-info .route-offer {color:white;font-weight:650;margin:12px 0}
+#rental {width:min(94vw,900px)}
+.trip-grid {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px)}
+#modal-photo {width:100%;aspect-ratio:1.85;object-fit:cover;display:block;margin-bottom:14px}
+.model-field {display:block;font-size:14px;font-weight:700}
+.model-field select {display:block;width:100%;font:inherit;margin-top:6px;padding:9px;color:var(--ink);background:white;border:1px solid #a2ab9e}
+#modal-description {line-height:1.55;font-size:15px}
+.tariff-info>strong {font-size:15px;margin:16px 0 8px}
+.tier-buttons {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tier-buttons button {padding:8px 2px;line-height:1.6;font-size:12px;color:#354332;border-color:#a4aea0}
+.tier-buttons strong {display:block;font-size:14px}
+.tier-buttons button[aria-pressed=true] {background:#293027;color:#fff}
+#trip-itinerary {margin:0 0 14px;border-left:3px solid #647849;padding-left:8px;font-weight:700}
+.extras {margin:19px 0 14px;border:0;padding:0}
+.extras legend {font-size:15px;font-weight:700;margin-bottom:6px}
+.extras label {display:flex;align-items:center;gap:8px;min-height:34px;font-size:14px}
+.extras input {width:17px;height:17px;accent-color:#384d2e;margin:0}
+.extras span {margin-left:auto;white-space:nowrap}
+.trip-lines {margin:0}
+.trip-lines>div {display:flex;gap:12px;justify-content:space-between;font-size:14px;border-top:1px solid #c3c9bd;padding:9px 0}
+.trip-lines small {display:block;color:#51594c}
+.trip-lines dd {margin:0;white-space:nowrap;font-weight:700}
+#rental .total {margin:4px 0 14px;padding:11px 0}
+#rental button:disabled {opacity:.5;cursor:default}
+@media(max-width:940px){.fleet-planner{grid-template-columns:minmax(150px,.7fr) minmax(280px,1fr)}.periods{grid-column:1}.planner-status{grid-column:2}}
+@media(max-width:650px){.fleet-planner{grid-template-columns:minmax(0,1fr);gap:13px}.planner-status,.periods{grid-column:1}.planner-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}.planner-caption a{font-size:12px}.fleet-planner .dates{gap:8px}.trip-grid{grid-template-columns:minmax(0,1fr)}.fleet-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fleet-table,.fleet-table tbody{display:block}.fleet-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);padding:12px 0;gap:8px}.fleet-table th,.fleet-table td{border:0;padding:0}.fleet-table tbody th{grid-column:1/-1;font-size:18px}.fleet-table td::before{content:attr(data-label);display:block;font-size:12px;color:#b8c3b2;font-weight:500}#rental .total output{font-size:26px}#modal-photo{max-height:160px}.tier-buttons button{font-size:13px}.tier-buttons strong{font-size:15px}}
+
