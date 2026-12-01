@@ -3,7 +3,7 @@ The exterior vehicle photographs are published under the Pexels License: https:/
 hero.webp — Abdulwahab Alawadhi. A black Chevrolet Corvette driving across a bridge at sunset.
 https://www.pexels.com/photo/black-car-driving-on-the-highway-6509107/
 
-sport.webp — Abdulwahab Alawadhi. Orange Chevrolet Corvette C7 photographed at dusk.
+sport.webp and sport-showroom.webp — Abdulwahab Alawadhi. Orange Chevrolet Corvette C7 photographed at dusk.
 https://www.pexels.com/photo/an-orange-sports-car-moving-on-an-asphalt-road-5063627/
 
 touring.webp — Garvin St. Villier. Black BMW M4 coupe outdoors at sunset.
@@ -42,3 +42,4 @@ https://creativecommons.org/publicdomain/zero/1.0/
 suv-interior.webp — Tokumeigakarinoaoshima. Land Rover RANGE ROVER SPORT HSE (L494) interior.jpg
 https://commons.wikimedia.org/wiki/File:Land_Rover_RANGE_ROVER_SPORT_HSE_%28L494%29_interior.jpg
 https://creativecommons.org/licenses/by-sa/4.0/
+

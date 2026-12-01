@@ -1,0 +1,262 @@
+
+/* Editorial edition. The base sheet supplies the tariff controls and shared utilities. */
+:root {
+  --night: #101213;
+  --surface: #1a1d1e;
+  --stock: #f0efe6;
+  --ink-dark: #17191a;
+  --graphite: #505458;
+  --lime: #d3ff33;
+  --speed: cubic-bezier(.23,1,.32,1);
+  --travel: cubic-bezier(.77,0,.175,1);
+  --gutter: clamp(20px,4.4vw,86px);
+  --line: #c3c4b8;
+  --mono: "Consolas","Courier New",monospace;
+  color-scheme: dark;
+}
+body {background:var(--night);color:var(--stock);overflow-wrap:break-word}
+.wrap {width:min(calc(100% - var(--gutter)*2),1740px)}
+*::selection {color:var(--night);background:var(--lime)}
+header {position:relative;z-index:5;background:var(--night);border-bottom:1px solid #44494a}
+.nav {height:69px;gap:24px}
+.nav .brand {color:#f8faef}
+.nav .brand svg {width:37px}
+.nav .brand small {color:#e2e5d9}
+.nav>nav {margin-left:auto;gap:clamp(14px,2.4vw,36px);align-items:center}
+.nav>nav a {font-size:14px;font-weight:650}
+.nav>nav a:last-child {border:1px solid #77816a;padding:8px 14px}
+.nav .location {font:12px var(--mono);letter-spacing:.07em;color:#d9ddcc;margin-left:12px;padding-left:22px;border-left:1px solid #52564e;text-transform:uppercase}
+.breadcrumbs {font:12px/1.5 var(--mono);color:#565e5b;letter-spacing:.025em;margin-block:0;padding-block:21px}
+.breadcrumbs [aria-current] {color:inherit}
+.breadcrumbs a:hover {color:#252829}
+h1,h2,.car h3,.guide-card h3,.spec-panel h3,.trip-suggestion h3,.map-info h3,.stages h3,.terms-table h2 {font-family:Oswald,"Arial Narrow",Arial,sans-serif;font-style:italic;letter-spacing:-.052em;line-height:1;font-weight:620}
+h2 {font-size:clamp(51px,6.6vw,112px)}
+h1 em,h2 em {font-style:inherit}
+.eyebrow,.maker,.class-tag {font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:12px}
+.eyebrow i {width:24px;height:7px;background:var(--lime);transform:skewX(-19deg)}
+.cta {background:var(--lime);color:var(--night);min-height:44px;padding:12px 19px;font-size:14px}
+.cta:active,button:active {transform:translateY(1px)}
+#show-link:after,.product-head .cta:after,.trip-suggestion .cta:after {content:"";width:6px;height:6px;margin-left:18px;background:currentColor;transform:rotate(45deg)}
+.outline-link,.car-detail {border:1px solid currentColor;font-size:14px;min-height:41px;padding:9px 16px}
+.text-link,.ink-link,.listing-foot b {text-underline-offset:4px}
+footer {background:var(--night);border-top:1px solid #585e56}
+footer .wrap {min-height:112px}
+/* Full-bleed model viewer */
+.showroom {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;min-height:630px;height:calc(100svh - 69px);max-height:1200px;background:#1a2023;color:white;outline-offset:-4px;touch-action:pan-y}
+.show-images,.show-image,.show-tone {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.show-images {z-index:-3;overflow:hidden}
+.show-image {display:block;object-fit:cover;object-position:center 55%;z-index:0}
+.show-image[hidden] {display:none}
+.show-image.is-front {z-index:1}
+.show-tone {z-index:-1;background:linear-gradient(180deg,#0d1218a1 0%,#0d121843 30%,transparent 54%,#06090cda 88%,#06090c 100%),linear-gradient(90deg,#090b0d55,transparent 58%)}
+.show-content {position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:clamp(30px,5vh,80px);padding-bottom:clamp(23px,3.8vh,60px);min-height:0}
+.show-meta {display:flex;justify-content:space-between;align-items:center;gap:22px;text-transform:uppercase;font:700 12px/1.4 var(--mono);letter-spacing:.13em}
+.show-meta:before {content:"";border-top:4px solid var(--lime);width:35px}
+.show-meta span:first-child {margin-right:auto}.show-meta span:last-child {border-left:1px solid #ffffff73;padding-left:17px}
+.show-title {text-transform:uppercase;white-space:nowrap;margin:.09em 0 0 -.013em;font-size:clamp(76px,10.8vw,202px);line-height:1.04;font-weight:680;letter-spacing:-.063em;text-shadow:0 2px 18px #13171618}
+.show-title em {color:var(--lime)}
+.showroom[data-current="2"] .show-title {font-size:clamp(63px,9vw,162px)}
+.show-foot {display:flex;align-items:end;justify-content:space-between;gap:24px}
+.show-kind {font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+.show-caption p {font-size:clamp(17px,1.4vw,24px);font-weight:560;letter-spacing:-.025em;margin:8px 0 15px;max-width:480px;line-height:1.35}
+.show-meter {text-align:right}
+.show-meter span {display:block;text-transform:uppercase;font:12px var(--mono);letter-spacing:.10em;color:#dbe0d9}
+.show-meter strong {display:block;font:550 clamp(27px,3.9vw,68px)/1.15 Oswald,Arial,sans-serif;letter-spacing:-.035em;margin-top:3px}
+.show-strip {background:#151719d9;border-top:1px solid #7d858372}
+.show-strip>.wrap {display:flex;align-items:stretch;justify-content:space-between;gap:24px}
+.show-tabs,.show-step {display:flex;align-items:stretch}
+.show-tabs {flex:1;max-width:790px}
+.show-tabs button {display:block;position:relative;flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#c3c6c2;padding:19px 14px 15px;text-align:left;font:600 14px Manrope,Arial,sans-serif}
+.show-tabs button:first-child {padding-left:0}
+.show-tabs button[aria-pressed=true] {border-bottom-color:var(--lime);color:white}
+.show-step {align-items:center;gap:12px;font:13px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.show-step button {display:grid;place-items:center;min-width:40px;height:40px;line-height:1;border:1px solid #81887d;background:transparent;color:var(--stock);font-size:27px}
+.show-step button:focus-visible {outline-offset:1px}
+.show-tabs button:hover,.show-step button:hover {color:var(--lime)}
+/* Archive on uncoated stock */
+body:is([data-page=fleet],[data-page=routes],[data-page=terms],[data-page=plan],[data-page=corvette-c7],[data-page=bmw-m4],[data-page=range-rover-sport],[data-page=suzdal],[data-page=zvenigorod]) main {background:var(--stock);color:var(--ink-dark);color-scheme:light}
+:is(.spread-section,.sub-section,.terms-content,.split-content,.guide-body,.roadbook) .eyebrow i {background:var(--ink-dark)}
+.spread-section {position:relative;isolation:isolate;background:var(--stock);color:var(--ink-dark);padding-block:clamp(51px,6.2vw,100px)}
+.spread-section:before {content:"";position:absolute;inset:0 calc((100vw - 100%)/-2);background:inherit;z-index:-1}
+body[data-page=index] main {overflow:hidden}
+.section-title,.page-title {align-items:end;margin:16px 0 30px}
+.section-title h2 em,.page-title h1 em,.split-content h2 {color:inherit}
+.spread-section .section-title h2 em,.sub-section .page-title em {color:var(--graphite)}
+.page-title h1 {font-size:clamp(68px,8.5vw,160px);letter-spacing:-.062em}
+.sub-section {padding-top:clamp(15px,2vw,48px)}
+.page-title>p,.split-content p,.guide-body p,.terms-content p,.terms-table p {color:#474e4c}
+.section-film {margin:20px 0 30px;position:relative;overflow:hidden;border-bottom:6px solid var(--night)}
+.section-film img {display:block;width:100%;height:clamp(120px,14vw,260px);object-fit:cover;object-position:center 57%}
+[data-page=terms] .section-film img,[data-page=plan] .section-film img {object-position:center 63%;filter:saturate(.6)}
+.fleet {gap:clamp(18px,2.25vw,42px)}
+.car {background:transparent;color:var(--ink-dark);border:0;border-top:4px solid var(--ink-dark)}
+.car-photo {aspect-ratio:1.55}.car-photo img {object-fit:cover}.class-tag {font-size:11px;top:10px;left:10px;color:var(--night);background:var(--stock);padding:5px 8px}
+.car-in {padding:17px 0 0}
+.car h3 {font-size:clamp(37px,3.8vw,68px)}
+.car .maker,.card-terms {color:#575e58}
+.car-teaser {color:#444b45;max-width:50ch}
+.listing-foot,.card-foot {border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.listing-foot .text-link,.car-detail,.plan-links .text-link,.plan-links button,.guide-body .text-link,.spec-panel .text-link {color:inherit}
+.car-detail {color:var(--night);background:var(--stock)}
+.card-quote .card-total {color:var(--ink-dark);font-family:Oswald,sans-serif;font-size:clamp(25px,2.6vw,46px);font-weight:600}
+.price-label,.card-rate {color:#51574f}
+.car h3 a:hover,.text-link:hover,.outline-link:hover {color:#5d701a}
+.fleet-planner {margin-block:0 24px;padding:22px;background:#202425;color:var(--stock);border:0;border-left:5px solid var(--lime)}
+.fleet-planner .dates input {border:none;border-bottom:1px solid #8a9385;background:#2c3030;color:#f8f9f0}
+.fleet-planner .planner-caption a {color:var(--lime)}
+.filters {margin:16px 0}
+.filters button {color:var(--ink-dark);border-color:#9ca397}
+.filters button[aria-pressed=true] {color:var(--lime);background:var(--night);border-color:var(--night)}
+.compare-cars,.fleet-table td,.fleet-table th {border-color:var(--line)}
+.compare-cars summary::after {color:#4d5b22}
+.fleet-table th,.fleet-table td {font-variant-numeric:tabular-nums}
+.fleet-table thead {background:#dcded1;color:var(--ink-dark)}
+.fleet-table td:first-of-type {color:var(--ink-dark)}
+#compare-period {color:#50564e}
+.travel-section {background:#202627;color:var(--stock)}
+.travel-section .section-title em {color:var(--lime)}
+.guide-pair {gap:clamp(15px,2.4vw,44px)}
+.guide-card {position:relative;min-height:clamp(360px,34vw,580px);isolation:isolate;overflow:hidden;border:0;background:#1d2525;color:#f7f7ee;justify-content:end}
+.guide-card:before {position:absolute;inset:0;content:"";background:linear-gradient(0deg,#101416f0,rgba(16,20,22,.55) 42%,transparent 85%);z-index:-1}
+.guide-card>img {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--speed)}
+.guide-card>div {flex:0;padding:clamp(22px,2.5vw,45px);align-items:start}
+.guide-card span,.stages>article>span {font-family:var(--mono);color:var(--lime)}
+.guide-card h3 {font-size:clamp(43px,4.7vw,85px);line-height:1;padding-right:.09em;text-transform:uppercase}
+.guide-card p {margin:12px 0;color:#f3f5f0;max-width:36ch;line-height:1.5}
+.guide-card b {font-weight:650;color:white;border-bottom:1px solid #ffffff9b;padding-bottom:3px}
+.action-band h2 {font-size:clamp(45px,5.4vw,90px)}
+/* Vehicle feature spreads */
+.product-head {position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;align-items:stretch;color:white;width:100%;max-width:none;min-height:clamp(490px,63vh,760px);margin:0;padding:clamp(20px,4vw,76px) var(--gutter);gap:0;overflow:hidden;background:var(--night)}
+.product-head:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0c0edc,rgba(10,12,14,.34) 59%,transparent),linear-gradient(0deg,#0c1012cc,transparent 44%);pointer-events:none}
+.product-head>.exterior-shot,.product-head>.cabin-shot {position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-height:none;min-height:0;object-fit:cover;object-position:center 54%}
+.product-head>[hidden] {display:none}
+.product-head>div:first-child {align-self:stretch;padding:0 0 6px}
+.product-head h1 {font-size:clamp(66px,8.9vw,164px);margin:20px 0 8px;line-height:1}
+.product-head h1 em {color:var(--lime)}
+.product-head>div>p {font-size:clamp(16px,1.45vw,22px);color:#f4f4e9;max-width:40ch}
+.product-head .view-switch {position:absolute;right:var(--gutter);bottom:clamp(24px,4vw,76px);display:flex;align-items:center;gap:4px;padding:4px;background:#111719d9;border:1px solid #727a70}
+.view-switch button {min-height:40px;padding:8px 14px;background:none;border:0;color:white;font-size:14px}
+.view-switch button[aria-pressed=true] {background:var(--stock);color:var(--night)}
+.spec-strip dl {margin:0;padding:0;border-top:0;border-bottom:1px solid var(--line)}
+.spec-strip dl>div {padding:22px 12px 24px 0}
+.spec-strip dt {color:#4a514f}
+.spec-strip dd {font-family:Oswald,sans-serif;font-size:clamp(25px,2.5vw,44px)}
+.split-content {grid-template-columns:1.18fr .82fr;gap:clamp(24px,3vw,54px);padding-block:clamp(46px,6vw,100px)}
+.split-content>div:first-child {grid-column:1;grid-row:1}
+.split-content .interior-spread {width:100%;grid-column:1;grid-row:2;margin:0}
+.split-content .spec-panel {grid-column:2;grid-row:1/3;position:sticky;top:18px}
+.interior-spread img {height:clamp(195px,22vw,380px);object-fit:cover}
+.interior-spread figcaption,.route-detail-photo figcaption {color:#4e5752}
+.spec-panel {border:0;border-top:5px solid var(--lime);background:#212527;color:white}
+.spec-panel h3 {font-size:clamp(30px,3.2vw,50px)}
+.spec-panel .text-link {color:var(--lime)}
+.field-feature {background:#23292b;color:#f2f3e7}
+.field-feature .wrap>img {filter:saturate(.85)}
+.field-feature p {color:#d2d6ca}
+/* Illustrated route books */
+.routes {background:#141819;color:var(--stock)}
+.routes h2 {font-size:clamp(45px,4.8vw,85px)}
+.routes .eyebrow i {background:var(--lime)}
+.route-tabs button {border-color:#657163;color:white}
+.route-tabs button[aria-pressed=true] {background:var(--lime);color:var(--night);border-color:var(--lime)}
+.route-map {max-height:340px}
+.map-card {border:1px solid #58615a}
+.index-stops,.stop-controls {display:flex;flex-wrap:wrap;gap:6px}
+.index-stops button,.stop-controls button {background:transparent;min-height:40px;padding:8px 12px;color:#e4e6dc;font-size:13px;font-weight:650;border:1px solid #7d857e;cursor:pointer}
+.index-stops button[aria-pressed=true],.stop-controls button[aria-pressed=true] {color:var(--night);background:var(--lime);border-color:var(--lime)}
+#route-offer {color:var(--lime)}
+.guide-cover {margin:0}
+.guide-cover .wrap {min-height:clamp(410px,50vw,700px)}
+.guide-cover .eyebrow {color:white}
+.guide-cover h1 {font-size:clamp(74px,12vw,208px);line-height:1.05;color:white}
+.roadbook {display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,.77fr);align-items:stretch;margin-top:clamp(28px,4.5vw,75px);background:#202729;color:var(--stock);overflow:hidden}
+.road-diagram {display:grid;align-content:center;min-width:0;background:#1b2226}
+.road-diagram svg {width:100%;height:auto;display:block}
+.map-base {fill:none;stroke:#9bada5;stroke-width:3}
+.map-progress {fill:none;stroke:var(--lime);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100}
+.map-stop {fill:#172323;stroke:#becac0;stroke-width:3}
+.map-cursor {fill:var(--lime);stroke:#12191a;stroke-width:3}
+.road-stops {padding:clamp(19px,2.6vw,42px)}
+.road-stops .eyebrow i {background:var(--lime)}
+.road-stops h2 {font-size:clamp(33px,3.5vw,68px);margin:12px 0 19px}
+.stop-description {margin:14px 0 0;line-height:1.5;color:#d7dfd1;min-height:3em}
+.guide-body {gap:clamp(30px,5vw,90px)}
+.stages,.stages article {border-color:var(--line)}
+.stages article {display:grid;grid-template-columns:minmax(90px,.35fr) minmax(0,1fr);gap:20px}
+.stages>article>span {color:#545e51;padding-top:11px;line-height:1.5}
+.trip-suggestion {background:#222729;color:#f4f5ea;border:0;border-top:5px solid var(--lime)}
+.trip-suggestion p,.trip-suggestion .text-link {color:var(--stock)}
+.trip-suggestion .eyebrow i {background:var(--lime)}
+.terms-table {background:transparent;border:0;padding:0}
+.terms-table .fleet-table th,.terms-table .fleet-table td {padding-block:17px}
+.terms-content {padding-top:28px}.faq details,.faq details:last-child {border-color:var(--line)}.faq summary:after {color:var(--ink-dark)}
+/* The trip form stays still while amounts and dates change. */
+.plan-page {max-width:1330px}
+.plan-sheet {background:#e5e6db;border:1px solid #bdc3b4;border-top:5px solid var(--night);padding:clamp(18px,2.8vw,44px)}
+.plan-sheet .trip-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plan-sheet>h2 {font-size:clamp(45px,5.1vw,85px);padding-bottom:18px;border-bottom:1px solid #aeb5a6}
+.plan-sheet #modal-photo {height:auto;aspect-ratio:1.95}
+.plan-sheet #trip {background:#f8f8ef;padding:clamp(17px,2vw,32px);border:1px solid #c4cabb;color:#202625}
+.plan-sheet label {line-height:1.4}
+.plan-sheet .total {background:var(--night);color:var(--stock);padding:12px;gap:6px}
+.plan-sheet .total span {color:#d8e0d1}.plan-sheet .total output {font-family:Oswald,Arial,sans-serif;font-size:clamp(28px,2.2vw,46px);color:var(--lime)}
+.plan-sheet .cta {background:var(--lime);color:var(--night)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .guide-card:hover>img {transform:scale(1.035)}
+ .car-photo:hover img {transform:scale(1.035)}
+}
+@media(min-width:1500px){.product-head {padding-inline:max(var(--gutter),calc((100vw - 1740px)/2))}}
+@media(max-width:900px){.showroom{min-height:550px}.product-head .view-switch{right:18px}.nav .location{padding-left:12px;margin-left:0}.guide-pair{gap:15px}.stages article{display:block}.page-title h1{font-size:clamp(62px,8vw,84px)}}
+@media(max-width:650px){
+ .nav{height:60px}.nav .brand svg{width:29px}.nav .location{margin-left:auto;border:0;padding:0;font:10px var(--mono)}.mobile-nav nav {z-index:10}
+ .breadcrumbs{padding-block:14px;font-size:12px}.wrap{width:calc(100% - 34px)}
+ .showroom{height:calc(100svh - 60px);min-height:540px;max-height:900px}.show-content{padding-top:27px;padding-bottom:22px}.show-title{font-size:clamp(52px,13vw,85px);margin-top:12px;white-space:normal}.showroom[data-current="2"] .show-title{font-size:clamp(49px,11vw,77px)}
+ .show-image{object-position:center 54%}.show-image[data-slide-img="0"]{object-position:55% 52%}
+ .show-meta{font-size:10px;letter-spacing:.035em;gap:7px}.show-meta:before{width:19px;border-top-width:3px}.show-meta span:last-child{padding-left:7px}
+ .show-foot{display:block}.show-meter{display:none}.show-caption p{font-size:17px;max-width:27ch}
+ .show-strip>.wrap{display:grid;grid-template-columns:1fr;gap:0}.show-tabs{justify-content:space-between;order:2}.show-tabs button{font-size:12px;padding:10px 4px;white-space:nowrap;text-align:center}.show-tabs button:first-child {padding-left:4px}.show-step{position:absolute;right:17px;bottom:57px;gap:5px}.show-step button{min-width:29px;height:34px}.show-step span{font-size:10px}
+ .show-content .cta{font-size:13px;padding:10px 14px;min-height:42px}
+ .section-title h2,.page-title h1,.section-title h2 em{font-size:clamp(47px,12vw,78px)}
+ .section-film img {height:120px}.section-film {margin:14px 0 20px}
+ .guide-card{min-height:330px}.guide-card h3{font-size:clamp(40px,11vw,65px)}
+ .car-in{padding:14px 0 0}.card-foot,.listing-foot{padding-bottom:6px}.card-quote .card-total{font-size:29px}
+ .compare-cars .fleet-table td::before,.terms-table .fleet-table td::before {color:#5d665d}
+ .product-head{width:100%;min-height:490px;padding:26px 17px 74px}
+ .product-head>div:first-child{padding:0}.product-head h1{font-size:clamp(53px,11.8vw,79px)}
+ .product-head:before{background:linear-gradient(0deg,#0b0e10e8 0%,#0c1012c7 21%,#0c101250 57%,transparent)}
+ .product-head>div>p{max-width:30ch;font-size:15px;margin-bottom:12px}
+ .product-head>.exterior-shot,.product-head>.cabin-shot{height:100%;object-position:center center}
+ .product-head .view-switch{left:17px;right:auto;bottom:15px;padding:2px;gap:3px}
+ .view-switch button{min-height:32px;padding:4px 9px;font-size:12px}
+ .spec-strip dl>div{padding:13px 5px 15px 0}.spec-strip dd{font-size:20px}.spec-strip dt{font-size:12px}
+ .split-content{grid-template-columns:1fr}.split-content>*{grid-column:1!important;grid-row:auto!important}.split-content .spec-panel{position:static}.split-content .interior-spread{width:100%}.interior-spread img{height:auto;aspect-ratio:1.6}
+ .guide-cover .wrap{min-height:365px}.guide-cover h1{font-size:clamp(49px,12.5vw,81px)}
+ .roadbook,.plan-sheet .trip-grid{grid-template-columns:minmax(0,1fr)}.road-stops{padding:18px}.stop-controls{gap:5px}.stop-controls button{padding:7px 10px}.road-stops h2{margin:8px 0 13px}.stop-description{min-height:0}
+ .plan-sheet #trip {padding:12px}.plan-sheet {padding:16px 11px}.plan-sheet .dates{gap:6px}.plan-sheet .dates input{font-size:13px}
+ .plan-sheet .total{margin-block:12px}.plan-sheet .total output{font-size:24px}
+}
+@media(max-height:600px) and (min-width:651px){.showroom{min-height:440px}.show-content{padding-block:20px}.show-title{font-size:clamp(68px,8vw,100px)}}
+@media(prefers-reduced-motion:reduce){.show-image,.map-progress,.show-title,.guide-card img{animation:none!important;transition:none!important}}
+
+.expand-view svg {width:19px;height:19px}
+.showroom:fullscreen {width:100vw;height:100dvh;max-height:none;min-height:0}
+.inspection {position:relative}
+.interior-spread .inspection>img {height:auto;width:100%;aspect-ratio:auto}
+.feature-pin {position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;display:grid;place-items:center;border:1px solid #fff;background:#15191ade;color:white;border-radius:50%;font:24px/1 Manrope,Arial;box-shadow:0 0 0 4px #1114}
+.feature-pin[aria-pressed=true] {background:var(--lime);color:var(--night);border-color:var(--lime)}
+.feature-pin:active {transform:translate(-50%,-50%) scale(.96)}
+.inspection-detail {display:grid;grid-template-columns:145px 1fr;gap:17px;align-items:center;padding:13px;background:#dfe1d4}
+.detail-loupe {height:95px;background-size:310%;background-repeat:no-repeat}
+.split-content .inspection-detail h3 {font-size:20px;margin:0}
+.split-content .inspection-detail p {font-size:14px;line-height:1.55;margin:5px 0}
+@media(max-width:650px){.inspection-detail{grid-template-columns:85px 1fr;gap:10px;padding:10px}.detail-loupe{height:80px}.split-content .inspection-detail h3{font-size:17px}.feature-pin{width:33px;height:33px}.show-step .expand-view{display:none}}
+@media(max-width:370px){.nav>.location{display:none}.nav>.mobile-nav{margin-left:auto}.terms-table thead{overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}}
+.show-image[data-slide-img="0"] {object-position:center 55%}
+@media(max-width:650px){
+ .show-images {background:linear-gradient(180deg,#2f2c2a 3%,#968b82 39%,#595956 64%,#171c1d 83%)}
+ .showroom[data-current="1"] .show-images {background:linear-gradient(#1b2221,#6a6b60 48%,#15191b 83%)}
+ .showroom[data-current="2"] .show-images {background:linear-gradient(#35444a,#7f8a89 48%,#15191b 83%)}
+ .show-images .show-image {top:21%;bottom:auto;height:clamp(245px,87vw,425px);object-position:center 57%;mask-image:linear-gradient(180deg,transparent 0,#000 17%,#000 85%,transparent 100%)}
+ .show-tone {background:linear-gradient(180deg,#0d12189c,transparent 25%,transparent 58%,#070a0dd1 80%,#070a0d 100%)}
+}
+@media(max-width:650px){.show-images .show-image[data-slide-img="0"]{top:26%;height:clamp(210px,70vw,385px);object-position:54% 60%}}
